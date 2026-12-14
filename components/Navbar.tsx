@@ -108,14 +108,14 @@ export function Navbar() {
         className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8 h-18 sm:h-20"
         aria-label="Navigasi Utama"
       >
-        {/* Logo nama Verda dengan font script dan buah ceri */}
+        {/* Logo portofolio Verda dengan font script dan buah ceri */}
         <Link
           href="#beranda"
           className="group inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bole focus-visible:ring-offset-2 rounded-xl py-1 px-2"
-          aria-label="Verda - Kembali ke beranda"
+          aria-label="Portofolio Verda - Kembali ke beranda"
         >
           <span className="font-script text-3xl sm:text-4xl text-salmon-pink tracking-wide transition-transform group-hover:scale-105">
-            Verda
+            Portofolio Verda
           </span>
           <div className="transition-transform group-hover:rotate-12 duration-200">
             <Cherry variant="single" size="sm" />

@@ -2,8 +2,8 @@ import { ProfileData } from './types';
 
 export const profileData: ProfileData = {
   fullName: 'Kayla Verda Fawnia Heses',
-  shortName: 'Verda',
-  heroGreeting: 'Halo, saya',
+  shortName: 'Kayla Verda',
+  heroGreeting: 'Portofolio',
   tagline: 'Menjembatani estetika desain visual dengan kode web yang realistis dan fungsional',
   aboutParagraphs: [
     'Halo, saya Kayla Verda Fawnia Heses, akrab disapa Verda. Saya seorang mahasiswa S1 Teknik Informatika di Universitas Dian Nuswantoro yang berdomisili di Semarang. Ketertarikan utama saya berpusat pada eksplorasi desain visual, komposisi estetika, dan dasar pengembangan antarmuka web.',

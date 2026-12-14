@@ -55,7 +55,7 @@ export function HeroSection() {
               <p className="font-script text-3xl sm:text-4xl md:text-5xl text-salmon-pink mb-1 sm:mb-2">
                 {profileData.heroGreeting}
               </p>
-              <h1 className="font-script text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-salmon-pink drop-shadow-sm leading-none mb-6">
+              <h1 className="font-script text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-salmon-pink drop-shadow-sm leading-none mb-6 whitespace-nowrap">
                 {profileData.shortName}
               </h1>
             </Reveal>
