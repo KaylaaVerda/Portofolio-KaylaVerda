@@ -39,6 +39,7 @@ export function PhotographySection() {
     image: item.image,
     tags: item.tags,
     location: item.location,
+    aspectRatio: item.aspectRatio,
     category: 'photo',
   }));
 
@@ -71,11 +72,12 @@ export function PhotographySection() {
           align="center"
         />
 
-        {/* Galeri Grid Gaya Polaroid Scrapbook */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 pt-4">
-          {photographyItems.map((item, index) => {
+        {/* Baris atas: 3 foto portrait */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-6 lg:gap-10 pt-4">
+          {photographyItems.slice(0, 3).map((item, index) => {
             const rotClass = rotations[index % rotations.length];
             const tapeClass = tapeColors[index % tapeColors.length];
+            const aspectClass = 'aspect-[2/3]';
 
             return (
               <Reveal key={item.id} direction="up" delay={0.12 * (index + 1)}>
@@ -104,8 +106,8 @@ export function PhotographySection() {
                       aria-hidden="true"
                     />
 
-                    {/* Wadah Foto Persegi Seragam */}
-                    <div className="relative w-full aspect-square overflow-hidden rounded-xl bg-wheat-light/40 mb-4 border border-bole/10">
+                    {/* Wadah Foto Mengikuti Rasio Asli: 2:3 (potret) atau 3:2 (landscape) */}
+                    <div className={`relative w-full ${aspectClass} overflow-hidden rounded-xl bg-wheat-light/40 mb-4 border border-bole/10`}>
                       <SafeImage
                         src={item.image}
                         alt={item.title}
@@ -153,6 +155,85 @@ export function PhotographySection() {
                       )}
                     </div>
 
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        {/* Baris bawah: 2 foto landscape yang diperbesar */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10 max-w-4xl mx-auto mt-10 sm:mt-12">
+          {photographyItems.slice(3).map((item, index) => {
+            const rotClass = rotations[(index + 3) % rotations.length];
+            const tapeClass = tapeColors[(index + 3) % tapeColors.length];
+            const aspectClass = 'aspect-[3/2]';
+
+            return (
+              <Reveal key={item.id} direction="up" delay={0.12 * (index + 4)}>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => openLightbox(index + 3)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openLightbox(index + 3);
+                    }
+                  }}
+                  className={`group relative cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bole rounded-3xl transition-all duration-300 ${rotClass}`}
+                  aria-label={`Buka foto: ${item.title}`}
+                >
+                  <div className="relative p-4 sm:p-5 pb-5 sm:pb-6 bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_12px_32px_rgba(131,81,62,0.12)] border border-white hover:shadow-[0_20px_48px_rgba(242,138,161,0.26)] transition-shadow">
+                    <div
+                      className={`absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-4.5 border-t border-b shadow-xs backdrop-blur-xs select-none pointer-events-none -rotate-1 z-20 ${tapeClass}`}
+                      style={{
+                        clipPath: 'polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%)',
+                      }}
+                      aria-hidden="true"
+                    />
+
+                    <div className={`relative w-full ${aspectClass} overflow-hidden rounded-xl bg-wheat-light/40 mb-4 border border-bole/10`}>
+                      <SafeImage
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        fallbackCategory="photo"
+                        fallbackLabel={item.title}
+                        fallbackSublabel="Klik untuk memperbesar foto"
+                      />
+                      <div className="absolute inset-0 bg-salmon-pink/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                        <span className="rounded-full bg-white/95 px-3.5 py-1.5 font-serif text-xs font-semibold text-bole shadow-sweet transform translate-y-1 group-hover:translate-y-0 transition-transform">
+                          Lihat Penuh
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="text-center px-1">
+                      <h3 className="font-script text-2xl sm:text-3xl text-salmon-pink group-hover:scale-102 transition-transform line-clamp-1">
+                        {item.title}
+                      </h3>
+                      {item.location && (
+                        <div className="mt-1 flex items-center justify-center gap-1 text-xs font-serif text-bole-soft">
+                          <svg
+                            className="h-3.5 w-3.5 text-salmon-pink shrink-0"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                          </svg>
+                          <span>{item.location}</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
               </Reveal>

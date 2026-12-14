@@ -14,6 +14,7 @@ export interface LightboxItem {
   year?: string;
   location?: string;
   category?: 'design' | 'photo' | 'profile' | 'video' | 'project';
+  aspectRatio?: 'portrait' | 'square' | 'landscape';
 }
 
 export interface LightboxProps {
