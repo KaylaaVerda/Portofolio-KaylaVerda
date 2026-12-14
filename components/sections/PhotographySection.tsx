@@ -163,7 +163,7 @@ export function PhotographySection() {
         </div>
 
         {/* Baris bawah: 2 foto landscape yang diperbesar */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10 max-w-4xl mx-auto mt-10 sm:mt-12">
+        <div className="grid grid-cols-2 gap-2 sm:gap-6 lg:gap-10 max-w-6xl mx-auto mt-10 sm:mt-12">
           {photographyItems.slice(3).map((item, index) => {
             const rotClass = rotations[(index + 3) % rotations.length];
             const tapeClass = tapeColors[(index + 3) % tapeColors.length];
